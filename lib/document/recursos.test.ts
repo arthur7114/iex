@@ -22,14 +22,12 @@ describe("recursos do documento", () => {
       const esperado = mimeDaImagem(CAMINHO_IMAGEM[nome as keyof typeof CAMINHO_IMAGEM]) === "image/jpeg" ? JPEG : PNG
       expect(url!.startsWith(esperado), nome).toBe(true)
     }
-    // As duas fotos grandes são JPEG (anexo de e-mail abaixo de 1 MB).
-    expect(r.imagens.socios!.startsWith(JPEG)).toBe(true)
     expect(r.imagens.metodologia!.startsWith(JPEG)).toBe(true)
     for (const id of ICONES) expect(r.icones[id]!.startsWith(PNG), id).toBe(true)
   })
 
   it("deduz o MIME pela extensão", () => {
-    expect(mimeDaImagem("/documento/socios.jpg")).toBe("image/jpeg")
+    expect(mimeDaImagem("/documento/metodologia.jpg")).toBe("image/jpeg")
     expect(mimeDaImagem("/documento/x.JPEG")).toBe("image/jpeg")
     expect(mimeDaImagem("/documento/logo-branco.png")).toBe("image/png")
   })

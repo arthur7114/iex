@@ -3,13 +3,8 @@
 // sips do macOS para os JPEG). Uso: node scripts/documento/rasterizar.mjs
 // (CHROME=/caminho para outro binário).
 //
-// Os anexos por e-mail passam por uma Server Action, então as fotos grandes
-// (metodologia, sócios) ficam em JPEG para o PDF e o Word caberem em 1 MB.
-// - metodologia.jpg: gerada aqui, achatada sobre branco (os cantos
-//   arredondados ficam sobre a página branca, não precisam de transparência).
-// - socios.jpg: cópia convertida da foto original dos sócios (fundo sólido
-//   #172b4d, igual ao do painel), já versionada em public/documento; não sai
-//   deste script. Para regerar: sips -s format jpeg -s formatOptions 72 <foto>.png --out socios.jpg
+// A foto da metodologia é achatada sobre branco e salva como JPEG para que
+// o PDF e o Word caibam no limite de 1 MB dos anexos da Server Action.
 import { execFileSync } from "node:child_process"
 import { mkdtempSync, readdirSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"

@@ -133,18 +133,11 @@ function Capa({ data, identificacao }: { data: DocumentData; identificacao: stri
   )
 }
 
-// Painel navy com foto, mapa e números (revisão da IEX: sem título nem resumo
-// dentro do painel; o texto institucional vem logo abaixo).
 function QuemSomos() {
   return (
     <div style={{ height: mm(100), borderRadius: mm(3), background: PALETA.painel, position: "relative", overflow: "hidden", marginBottom: mm(7) }}>
-      <img src={CAMINHO_IMAGEM.socios} alt={INSTITUCIONAL.socios} style={{ position: "absolute", left: mm(4), bottom: 0, height: mm(86) }} />
-      <div style={{ position: "absolute", left: mm(8), bottom: mm(6), background: PALETA.navyCapa, borderRadius: mm(1.5), padding: `${mm(1.5)} ${mm(3)}` }}>
-        <p style={f(8, 700, PALETA.branco)}>{INSTITUCIONAL.socios}</p>
-        <p style={f(7, 400, PALETA.suaveNoPainel)}>{INSTITUCIONAL.sociosLegenda}</p>
-      </div>
-      <img src={CAMINHO_IMAGEM.mapa} alt="Mapa do Brasil" style={{ position: "absolute", left: mm(74), top: mm(18), width: mm(62) }} />
-      <div style={{ position: "absolute", right: mm(8), top: mm(14), width: mm(28), display: "grid", gap: mm(6) }}>
+      <img src={CAMINHO_IMAGEM.mapa} alt="Mapa do Brasil" style={{ position: "absolute", left: mm(20), top: mm(18), width: mm(62) }} />
+      <div style={{ position: "absolute", left: mm(105), top: mm(14), width: mm(50), display: "grid", gap: mm(6) }}>
         {INSTITUCIONAL.numeros.map((n) => (
           <div key={n.rotulo} style={{ borderLeft: `${mm(0.7)} solid ${PALETA.dourado}`, paddingLeft: mm(3), lineHeight: 1 }}>
             <p style={f(7.5, 400, PALETA.suaveNoPainel, { minHeight: mm(3) })}>{n.prefixo}</p>

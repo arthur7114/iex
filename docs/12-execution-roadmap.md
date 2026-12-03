@@ -281,5 +281,21 @@ A `0116` foi reescrita para apenas acrescentar o índice
   condições comerciais, observações e aceite na página final. O Word foi
   reexportado e manteve o conteúdo validado na renderização anterior.
 
-**Próxima ação:** configurar as disciplinas por tipo de empreendimento quando a
-IEX definir o catálogo. O cadastro de teste foi removido e os padrões estão vazios.
+**Disciplinas padrão:** a equipe da IEX pode configurar o próprio catálogo em
+Cadastros › Tipos de empreendimento.
+
+### Painel Quem somos sem foto dos sócios (03/12/2026)
+
+- [x] Prévia, PDF e Word mostram o mapa e os indicadores em duas colunas, com
+  os parágrafos institucionais abaixo. A foto dos sócios e sua legenda foram
+  retiradas do painel e a imagem saiu dos recursos usados nas exportações.
+- Arquivos impactados: `components/document-preview.tsx`, `lib/document/`
+  (PDF, Word, recursos e conteúdo institucional), testes dos três formatos,
+  `scripts/documento/rasterizar.mjs`, contrato do mock e PRD.
+- O ajuste vale para toda geração de documento, inclusive reexportações de
+  versões existentes. O conteúdo gravado e a numeração da proposta são
+  preservados.
+- Validação local: 220 testes, TypeScript, lint e build passaram. PDF e Word
+  renderizados e conferidos visualmente na página “Quem somos”.
+
+**Próxima ação:** publicar o ajuste no Easypanel e conferir uma proposta em produção.

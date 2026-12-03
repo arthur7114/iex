@@ -52,6 +52,12 @@ describe("montarPdf", () => {
     expect(cru).toContain("Credibilidade")
   })
 
+  it("mostra apenas o logo e o mapa como imagens da página Quem somos", () => {
+    const paginas = textoDasPaginas(montarPdf(docExemplo(), empresaExemplo(), semFonte()))
+    expect(paginas[1]).toContain("Quem somos")
+    expect(paginas[1].match(/\/I\d+ Do/g)).toHaveLength(2)
+  })
+
   it("usa o texto de rodapé configurado no lugar do YRM padrão", () => {
     const cru = textoCru(montarPdf(docExemplo(), empresaExemplo({ textoRodape: "Rodapé próprio" }), semFonte()))
     expect(cru).toContain("Rodap")

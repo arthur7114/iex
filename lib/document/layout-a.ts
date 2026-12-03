@@ -42,8 +42,6 @@ export const INSTITUCIONAL = {
     "Em 2013 nasceu a IEX PROJETOS, a união do pai Alderi Sousa com o filho João Paulo, com a proposta de levar ao mercado uma empresa que entregue ao cliente solução completa em projetos de instalações de forma rápida, segura e compatibilizada, e com agilidade gerando menor custo e velocidade nas obras de forma responsável.",
     "A IEX traz o conceito de Solidez, Qualidade, Credibilidade e Inovação em cada projeto que seus profissionais assinam, pois é formada por engenheiros projetistas especializados em cada disciplina, iniciando desde os projetos de terraplenagem, até os projetos de climatização. Todos os projetos são desenvolvidos e pensados em levar aos clientes eficiência e economia em suas obras.",
   ],
-  socios: "Alderi Sousa e João Paulo",
-  sociosLegenda: "Sócios fundadores",
   numeros: [
     { prefixo: "+ de", valor: "1.400", rotulo: "Projetos aprovados" },
     { prefixo: "", valor: "32", rotulo: "Hospitais e clínicas" },

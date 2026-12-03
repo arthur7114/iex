@@ -10,10 +10,9 @@ export const PESOS: Record<PesoFonte, number> = { regular: 400, semibold: 600, b
 export interface RecursosDoc {
   // TTF em base64 por peso; null quando algum falhou (o PDF cai para Helvetica).
   fontes: Record<PesoFonte, string> | null
-  // Data URLs (PNG; as fotos grandes, socios e metodologia, são JPEG).
+  // Data URLs (PNG, exceto a foto JPEG da metodologia).
   imagens: {
     logoBranco: string | null
-    socios: string | null
     mapa: string | null
     metodologia: string | null
     capaRede: string | null
@@ -25,7 +24,6 @@ export interface RecursosDoc {
 export const CAMINHO_FONTE = (peso: PesoFonte) => `/fonts/manrope-${PESOS[peso]}.ttf`
 export const CAMINHO_IMAGEM: Record<keyof RecursosDoc["imagens"], string> = {
   logoBranco: "/documento/logo-branco.png",
-  socios: "/documento/socios.jpg",
   mapa: "/documento/mapa-brasil.png",
   metodologia: "/documento/metodologia.jpg",
   capaRede: "/documento/capa-rede.png",
@@ -35,7 +33,7 @@ export const CAMINHO_ICONE = (id: IconeId) => `/documento/icones/${id}.png`
 
 export const RECURSOS_VAZIOS: RecursosDoc = {
   fontes: null,
-  imagens: { logoBranco: null, socios: null, mapa: null, metodologia: null, capaRede: null, capaWord: null },
+  imagens: { logoBranco: null, mapa: null, metodologia: null, capaRede: null, capaWord: null },
   icones: {},
 }
 

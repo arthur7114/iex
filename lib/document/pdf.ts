@@ -251,8 +251,6 @@ function blocosTexto(c: Ctx, secao: string, texto: string, tam: number, espacoDe
 
 // ── Quem somos e apresentação ──────────────────────────────────────────
 
-// Painel navy com foto dos sócios, mapa e números (revisão da IEX: sem título
-// nem resumo dentro do painel; o texto institucional vem logo abaixo).
 function blocoQuemSomos(c: Ctx, secao: string): Bloco {
   const ALT = 100
   return {
@@ -261,20 +259,14 @@ function blocoQuemSomos(c: Ctx, secao: string): Bloco {
     desenhar: (y) => {
       const { imagens } = c.rec
       retangulo(c, M, y, LARG, ALT, { fundo: PALETA.painel, raio: 3 })
-      // Foto com o fundo da mesma cor do painel: encostada no pé, sem máscara.
-      const propSocios = proporcao(c, imagens.socios)
-      if (propSocios) imagem(c, imagens.socios, "socios", M + 4, y + ALT - 86, 86 / propSocios, 86)
-      retangulo(c, M + 8, y + ALT - 17, 46, 11, { fundo: PALETA.navyCapa, raio: 1.5 })
-      escrever(c, INSTITUCIONAL.socios, M + 11, y + ALT - 12.4, { peso: "bold", tam: 8, cor: PALETA.branco })
-      escrever(c, INSTITUCIONAL.sociosLegenda, M + 11, y + ALT - 8.4, { tam: 7, cor: PALETA.suaveNoPainel })
-      imagem(c, imagens.mapa, "mapa", M + 74, y + 18, 62)
+      imagem(c, imagens.mapa, "mapa", M + 20, y + 18, 62)
       INSTITUCIONAL.numeros.forEach((n, i) => {
-        const x = M + LARG - 36
+        const x = M + 105
         const t = y + 14 + i * 27
         retangulo(c, x, t, 0.7, 21, { fundo: PALETA.dourado })
         if (n.prefixo) escrever(c, n.prefixo, x + 3, t + 2.8, { tam: 7.5, cor: PALETA.suaveNoPainel })
         escrever(c, n.valor, x + 3, t + 11.8, { peso: "extrabold", tam: 24, cor: PALETA.branco })
-        escrever(c, quebrar(c, n.rotulo, 26, 7.8, "semibold"), x + 3, t + 16, { peso: "semibold", tam: 7.8, cor: PALETA.azulClaro, lh: 1.3 })
+        escrever(c, quebrar(c, n.rotulo, 47, 7.8, "semibold"), x + 3, t + 16, { peso: "semibold", tam: 7.8, cor: PALETA.azulClaro, lh: 1.3 })
       })
     },
   }

@@ -252,27 +252,19 @@ function rodape(empresa: EmpresaDoc) {
 
 // ── Quem somos e apresentação ──────────────────────────────────────────
 
-// Painel com foto, mapa e números; o texto institucional da IEX vem em
-// parágrafos abaixo (montarWord).
 function quemSomos(rec: RecursosDoc): Table {
-  const l = dividir(LARG, [3.3, 3.6, 2.96])
-  const socios = imagemRun(rec.imagens.socios, 48, undefined, "Sócios fundadores")
-  const mapa = imagemRun(rec.imagens.mapa, 54, undefined, "Mapa de atuação")
+  const l = dividir(LARG, [3, 2])
+  const mapa = imagemRun(rec.imagens.mapa, 62, undefined, "Mapa de atuação")
   const numeros = INSTITUCIONAL.numeros.flatMap((n) => [
     ...(n.prefixo ? [par([run(n.prefixo, { tam: 7.5, cor: PALETA.suaveNoPainel })], { depois: 0 })] : []),
     par([run(n.valor, { peso: "extrabold", tam: 24, cor: PALETA.branco })], { depois: 0 }),
     par([run(n.rotulo, { peso: "semibold", tam: 7.8, cor: PALETA.azulClaro })], { depois: 4 }),
   ])
-  const cel = (filhos: Filho[], largura: number, alinharV: OpcoesCel["alinharV"] = VerticalAlignTable.CENTER) => celula(filhos, { largura, fundo: PALETA.painel, margem: 4, alinharV })
+  const cel = (filhos: Filho[], largura: number) => celula(filhos, { largura, fundo: PALETA.painel, margem: 4, alinharV: VerticalAlignTable.CENTER })
   return tabela([
     linhaT([
-      cel([
-        par(socios ? [socios] : [], { depois: 1 }),
-        par([run(INSTITUCIONAL.socios, { peso: "bold", tam: 8, cor: PALETA.branco })], { depois: 0 }),
-        par([run(INSTITUCIONAL.sociosLegenda, { tam: 7, cor: PALETA.suaveNoPainel })], { depois: 0 }),
-      ], l[0], VerticalAlignTable.BOTTOM),
-      cel([par(mapa ? [mapa] : [], { alinhar: AlignmentType.CENTER, depois: 0 })], l[1]),
-      cel(numeros, l[2]),
+      cel([par(mapa ? [mapa] : [], { alinhar: AlignmentType.CENTER, depois: 0 })], l[0]),
+      cel(numeros, l[1]),
     ]),
   ], l, { layout: TableLayoutType.FIXED })
 }

@@ -181,3 +181,10 @@ Divergência autorizada pelo Arthur, a pedido da IEX:
 - **Condições comerciais** aplica o modelo ao escolhê-lo. Os campos preenchidos, inclusive observações, ficam editáveis. A revisão final mostra as observações antes da geração. Selecionar “Sem modelo” mantém os valores já preenchidos.
 - *Por quê:* a IEX precisava reduzir a seleção repetitiva de disciplinas e o seletor anterior mostrava o texto do modelo em uma prévia que exigia um segundo clique para aplicá-lo.
 - *Documentação impactada:* este contrato, `docs/01-prd.md` e `docs/12-execution-roadmap.md`.
+
+## Adendo (Painel Quem somos — 03/12/2026)
+
+- A pedido da IEX, a prévia, o PDF e o Word exibem o mapa e os indicadores em
+  duas colunas no painel institucional. A foto dos sócios e sua legenda saem
+  do layout. Os parágrafos institucionais continuam abaixo do painel.
+- Documentação atualizada em `docs/01-prd.md` e `docs/12-execution-roadmap.md`.
