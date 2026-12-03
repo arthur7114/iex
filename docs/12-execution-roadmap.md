@@ -295,7 +295,10 @@ Cadastros › Tipos de empreendimento.
 - O ajuste vale para toda geração de documento, inclusive reexportações de
   versões existentes. O conteúdo gravado e a numeração da proposta são
   preservados.
-- Validação local: 220 testes, TypeScript, lint e build passaram. PDF e Word
-  renderizados e conferidos visualmente na página “Quem somos”.
-
-**Próxima ação:** publicar o ajuste no Easypanel e conferir uma proposta em produção.
+- Validação local: 220 testes, TypeScript, lint e build passaram. Prévia
+  conferida no navegador com uma proposta de teste. PDF e Word renderizados e
+  conferidos visualmente na página “Quem somos”.
+- [x] Easypanel publicou `9f98afa` em 03/12/2026. A reexportação de uma proposta
+  existente em produção confirmou a remoção da foto e a presença do mapa, dos
+  indicadores e do texto institucional no PDF e no Word. Ambos abriram com
+  cinco páginas na renderização usada para conferência.
